@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Platform Label Normalizer</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Using a CDN for pdf.js for simplicity in this MVP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Label Normalizer</h1>
+        <p>Resize a 4x6 shipping label PDF for smaller thermal printers.</p>
+    </header>
+
+    <main>
+        <div class="controls">
+            <h2>1. Upload Label PDF</h2>
+            <input type="file" id="pdf-upload" accept="application/pdf">
+            
+            <h2>2. Select Output Size</h2>
+            <select id="size-select">
+                <option value="2x1">2" x 1" (FNSKU)</option>
+                <option value="4x4">4" x 4" (Pallet)</option>
+                <option value="custom">Custom</option>
+            </select>
+            <div id="custom-size" class="custom-size" style="display:none;">
+                <label>Width (in): <input type="number" id="custom-w" min="0.5" max="6" step="0.25" value="3"></label>
+                <label>Height (in): <input type="number" id="custom-h" min="0.5" max="6" step="0.25" value="2"></label>
+            </div>
+        </div>
+        <div class="preview">
+            <h2>3. Preview &amp; Print</h2>
+            <canvas id="pdf-canvas"></canvas>
+            <button id="print-btn" disabled>Print Label</button>
+        </div>
+    </main>
+
+    <footer>
+        <p>ONKO 🦞</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
